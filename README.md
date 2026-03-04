@@ -2,7 +2,7 @@
 
 > Desktop Retail Management System built with Java Swing and MySQL.
 
-Sistema-Gestao-Loja-BS is a monolithic desktop application developed
+Tech Store is a monolithic desktop application developed
 using **Java + Swing + JDBC**, designed to manage the core operations of
 a retail store.
 
