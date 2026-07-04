@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CustomerDAO;
+import com.sistema.gestao.loja.bs.api.service.ClienteApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -16,9 +17,9 @@ import javax.swing.table.DefaultTableModel;
 public class CustomerList extends javax.swing.JFrame {
 
        public void listClients() {
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        List<Customer> list = customerDao.ListCustomers();
+        List<Customer> list = api.ListCustomers();
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -200,9 +201,9 @@ public class CustomerList extends javax.swing.JFrame {
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
         String fullname = "%" + txtSearchName.getText() + "%";
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        List<Customer> list = customerDao.FilterCustomers(fullname);
+        List<Customer> list = api.FilterCustomers(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -225,9 +226,9 @@ public class CustomerList extends javax.swing.JFrame {
 
     private void btnSearchCustomerListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerListActionPerformed
         String fullname = "%" + txtSearchName.getText() + "%";
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        List<Customer> list = customerDao.FilterCustomers(fullname);
+        List<Customer> list = api.FilterCustomers(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);

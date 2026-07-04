@@ -6,6 +6,7 @@ package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
 import com.sistema.gestao.loja.bs.model.Supplier;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -17,9 +18,9 @@ import javax.swing.table.DefaultTableModel;
 public class SupplierList extends javax.swing.JFrame {
     
     public void listSupplier() {
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
 
-        List<Supplier> list = supplierDao.ListSupplier();
+        List<Supplier> list = api.ListSupplier();
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -188,9 +189,9 @@ public class SupplierList extends javax.swing.JFrame {
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
         String fullname = "%" + txtSearchName.getText() + "%";
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
 
-        List<Supplier> list = supplierDao.FilterSupplier(fullname);
+        List<Supplier> list = api.FilterSupplier(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -212,9 +213,9 @@ public class SupplierList extends javax.swing.JFrame {
 
     private void btnSearchCustomerListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerListActionPerformed
         String fullname = "%" + txtSearchName.getText() + "%";
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
 
-        List<Supplier> list = supplierDao.FilterSupplier(fullname);
+        List<Supplier> list = api.FilterSupplier(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);

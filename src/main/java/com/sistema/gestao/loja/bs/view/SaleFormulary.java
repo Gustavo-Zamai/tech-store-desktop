@@ -2,6 +2,8 @@ package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CustomerDAO;
 import com.sistema.gestao.loja.bs.DAO.ProductDAO;
+import com.sistema.gestao.loja.bs.api.service.ClienteApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.utils.Utils;
@@ -23,9 +25,9 @@ public class SaleFormulary extends javax.swing.JFrame {
     DefaultTableModel chart;
 
     public void listProduct() {
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.ListProduct();
+        List<Product> list = api.ListProduct();
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -537,9 +539,9 @@ public class SaleFormulary extends javax.swing.JFrame {
     private void txtCpfKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCpfKeyPressed
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String cpf = txtCpf.getText();
-            CustomerDAO customerDao = new CustomerDAO();
+            ClienteApiService api = new ClienteApiService();
 
-            customer = customerDao.GetCustomerByCpf(cpf);
+            customer = api.GetCustomerByCpf(cpf);
             // check the name has a value
             if (customer.getCpf() != null) {
                 txtName.setText(customer.getFullname());
@@ -560,10 +562,10 @@ public class SaleFormulary extends javax.swing.JFrame {
     private void txtCodKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCodKeyPressed
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             int id = Integer.parseInt(txtCod.getText());
-            ProductDAO productDao = new ProductDAO();
+            ProdutoApiService api = new ProdutoApiService();
             Product product = new Product();
 
-            product = productDao.GetProductById(id);
+            product = api.GetProductById(id);
 
             if (product.getId() != 0) {
                 txtCod.setText(String.valueOf(product.getId()));
@@ -587,9 +589,9 @@ public class SaleFormulary extends javax.swing.JFrame {
 
     private void txtSearchProductKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchProductKeyReleased
         String productName = "%" + txtSearchProduct.getText() + "%";
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = api.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -609,9 +611,9 @@ public class SaleFormulary extends javax.swing.JFrame {
     private void btnAddItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddItemActionPerformed
         String productName = txtProductName.getText();
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        product = productDao.GetProduct(productName);
+        product = api.GetProduct(productName);
 
         if (product.getDescription() != null) {
             int stock = Integer.parseInt(txtStock.getText());
@@ -648,10 +650,10 @@ public class SaleFormulary extends javax.swing.JFrame {
         String name = txtName.getText();
         String cpf = txtCpf.getText();
         customer = new Customer();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        customer = customerDao.GetCustomer(name);
-        customer = customerDao.GetCustomerByCpf(cpf);
+        customer = api.GetCustomer(name);
+        customer = api.GetCustomerByCpf(cpf);
 
         if (customer.getFullname() != null && customer.getCpf() != null) {
             PaymentFormulary paymentForm = new PaymentFormulary();
@@ -671,9 +673,9 @@ public class SaleFormulary extends javax.swing.JFrame {
 
     private void btnCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckActionPerformed
         String cpf = txtCpf.getText();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        customer = customerDao.GetCustomerByCpf(cpf);
+        customer = api.GetCustomerByCpf(cpf);
         // check the name has a value
         if (customer.getCpf() != null) {
             txtName.setText(customer.getFullname());

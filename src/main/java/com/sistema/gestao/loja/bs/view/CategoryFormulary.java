@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.awt.event.KeyEvent;
@@ -232,12 +233,12 @@ public class CategoryFormulary extends javax.swing.JFrame {
 
     private void btnSaveCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveCustomerActionPerformed
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
         Utils util = new Utils();
 
         category.setDescription(txtDescription.getText());
 
-        categoryDao.SaveCategory(category);
+        api.SaveCategory(category);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnSaveCustomerActionPerformed
@@ -256,9 +257,9 @@ public class CategoryFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String fullname = txtDescription.getText();
             Category category = new Category();
-            CategoryDAO categoryDao = new CategoryDAO();
+            CategoriaApiService api = new CategoriaApiService();
 
-            category = categoryDao.GetCategory(fullname);
+            category = api.GetCategory(fullname);
             // check the name has a value
             if (category.getDescription() != null) {
                 txtCod.setText(String.valueOf(category.getId()));
@@ -271,24 +272,24 @@ public class CategoryFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
         Utils util = new Utils();
 
         category.setDescription(txtDescription.getText());
         category.setId(Integer.valueOf(txtCod.getText()));
 
-        categoryDao.EditCategory(category);
+        api.EditCategory(category);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
         Utils util = new Utils();
 
         category.setId(Integer.valueOf(txtCod.getText()));
-        categoryDao.DeleteCategory(category);
+        api.DeleteCategory(category);
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 

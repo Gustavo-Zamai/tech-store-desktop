@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.EmployeeDAO;
+import com.sistema.gestao.loja.bs.api.service.FuncionarioApiService;
 import com.sistema.gestao.loja.bs.model.Employee;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -16,9 +17,9 @@ import javax.swing.table.DefaultTableModel;
 public class EmployeeList extends javax.swing.JFrame {
 
         public void ListEmployee() {
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
 
-        List<Employee> list = employeeDao.ListEmployee();
+        List<Employee> list = api.ListEmployee();
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -197,9 +198,9 @@ public class EmployeeList extends javax.swing.JFrame {
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
         String fullname = "%" + txtSearchName.getText() + "%";
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
 
-        List<Employee> list = employeeDao.FilterEmployee(fullname);
+        List<Employee> list = api.FilterEmployee(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -225,9 +226,9 @@ public class EmployeeList extends javax.swing.JFrame {
 
     private void btnSearchCustomerListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerListActionPerformed
         String fullname = "%" + txtSearchName.getText() + "%";
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
 
-        List<Employee> list = employeeDao.FilterEmployee(fullname);
+        List<Employee> list = api.FilterEmployee(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);

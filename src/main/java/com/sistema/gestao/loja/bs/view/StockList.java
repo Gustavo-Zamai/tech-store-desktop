@@ -7,6 +7,9 @@ package com.sistema.gestao.loja.bs.view;
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
 import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.model.Supplier;
@@ -20,9 +23,9 @@ import javax.swing.table.DefaultTableModel;
 public class StockList extends javax.swing.JFrame {
 
     public void listProduct() {
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.ListProduct();
+        List<Product> list = api.ListProduct();
 
         DefaultTableModel data = (DefaultTableModel) tableStock.getModel();
         data.setNumRows(0);
@@ -227,18 +230,18 @@ public class StockList extends javax.swing.JFrame {
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         //String productName = txtSearchName.getText();
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService apiProduto = new ProdutoApiService();
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService apiFornecedor = new FornecedorApiService();
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService apiCategoria = new CategoriaApiService();
 
         //product = productDao.GetProduct(productName);
         
         String productName = "%" + txtSearchName.getText() + "%";
         //ProductDAO productDao = new ProductDAO();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = apiProduto.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableStock.getModel();
         data.setNumRows(0);
@@ -270,9 +273,9 @@ public class StockList extends javax.swing.JFrame {
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
         String productName = "%" + txtSearchName.getText() + "%";
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = api.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableStock.getModel();
         data.setNumRows(0);

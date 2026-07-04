@@ -16,11 +16,25 @@
     </properties>
 
     <dependencies>
-        <!-- Conector MySQL -->
+        <!-- Conector MySQL (será removido após migração completa para a API) -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>9.2.0</version>
+        </dependency>
+
+        <!-- Jackson para serialização/deserialização JSON na comunicação com a API -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.17.0</version>
+        </dependency>
+
+        <!-- Suporte do Jackson para tipos de data/hora do Java 8+ (LocalDateTime etc) -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+            <version>2.17.0</version>
         </dependency>
     </dependencies>
 

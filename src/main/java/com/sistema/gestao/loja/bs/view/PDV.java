@@ -4,16 +4,16 @@
  */
 package com.sistema.gestao.loja.bs.view;
 
-import com.sistema.gestao.loja.bs.DAO.CustomerDAO;
-import com.sistema.gestao.loja.bs.DAO.ProductDAO;
-import com.sistema.gestao.loja.bs.DAO.SaleDAO;
-import com.sistema.gestao.loja.bs.DAO.SaleItemDAO;
+import com.sistema.gestao.loja.bs.api.service.ClienteApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
+import com.sistema.gestao.loja.bs.api.service.VendaApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.model.Sale;
 import com.sistema.gestao.loja.bs.model.SaleItem;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -32,9 +32,9 @@ public class PDV extends javax.swing.JFrame {
     DefaultTableModel chart, products;
  
     public void listProduct() {
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.ListProduct();
+        List<Product> list = api.ListProduct();
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -736,7 +736,7 @@ public class PDV extends javax.swing.JFrame {
 
         if(valuePaid >= total) {
             Sale sale = new Sale();
-            SaleDAO saleDao = new SaleDAO();
+            VendaApiService api = new VendaApiService();
 
             sale.setCustomer(customer);
 
@@ -747,38 +747,30 @@ public class PDV extends javax.swing.JFrame {
 
             sale.setTotal(total);
             sale.setPaymentMethod(cbPaymentMethod.getSelectedItem().toString());
-            saleDao.save(sale);
 
-            ///////////////////////////////////
-            sale.setId(saleDao.LastSaleId());
-            sale.getId();
-            //JOptionPane.showMessageDialog(null, "ID da última venda: " + sale.getId());
-            //////////////////////////////////
+            // Monta a lista de itens a partir do carrinho (tabela jTable1).
+            // Essa lista nunca existia antes como variável - o código antigo
+            // dependia de um laço separado que refazia esse trabalho na mão
+            // e ainda por cima descontava o estoque de novo (a API já faz isso
+            // sozinha dentro de VendaService.criar()).
+            List<SaleItem> itens = new ArrayList<>();
+            DefaultTableModel cartModel = (DefaultTableModel) jTable1.getModel();
+            for (int i = 0; i < cartModel.getRowCount(); i++) {
+                Product itemProduct = new Product();
+                itemProduct.setId(Integer.parseInt(cartModel.getValueAt(i, 0).toString()));
 
-            for(int i = 0; i < chart.getRowCount(); i++) {
-                int amountPurchased, amountStocked, newAmount;
-                Product product = new Product();
-                ProductDAO productDao = new ProductDAO();
-                SaleItem saleItem = new SaleItem();
-                SaleItemDAO saleItemDao = new SaleItemDAO();
-
-                saleItem.setSale(sale);
-
-                product.setId(Integer.parseInt(chart.getValueAt(i, 0).toString()));
-                saleItem.setProduct(product);
-
-                saleItem.setQuantity(Integer.parseInt(chart.getValueAt(i, 2).toString()));
-                saleItem.setTotal(Double.parseDouble(chart.getValueAt(i, 4).toString()));
-
-                amountPurchased = (Integer.parseInt(chart.getValueAt(i, 2).toString()));
-                amountStocked = productDao.amountInStock(product.getId());
-                newAmount = (amountStocked - amountPurchased);
-
-                productDao.removeOnStock(product.getId(), newAmount);
-
-                saleItemDao.save(saleItem);
-
+                SaleItem item = new SaleItem();
+                item.setProduct(itemProduct);
+                item.setQuantity(Integer.parseInt(cartModel.getValueAt(i, 2).toString()));
+                item.setTotal(Double.parseDouble(cartModel.getValueAt(i, 4).toString()));
+                itens.add(item);
             }
+
+            // A API já registra a venda inteira (com todos os itens) e já
+            // decrementa o estoque de cada produto dentro dessa mesma chamada
+            // (ver VendaService.criar() na API) — por isso não repetimos a
+            // baixa de estoque manualmente aqui como era feito antes.
+            api.save(sale, itens);
         } else {
             JOptionPane.showMessageDialog(null, "Valor pago é menor que o valor total da venda");
         }
@@ -788,9 +780,9 @@ public class PDV extends javax.swing.JFrame {
 
     private void btnCheckActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckActionPerformed
         String cpf = txtCustomerCpf.getText();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        customer = customerDao.GetCustomerByCpf(cpf);
+        customer = api.GetCustomerByCpf(cpf);
         // check the name has a value
         if (customer.getCpf() != null) {
             txtCustomerName.setText(customer.getFullname());
@@ -816,9 +808,9 @@ public class PDV extends javax.swing.JFrame {
 
     private void txtSearchProductKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchProductKeyReleased
         String productName = "%" + txtSearchProduct.getText() + "%";
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = api.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -846,9 +838,9 @@ public class PDV extends javax.swing.JFrame {
     private void btnAddItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddItemActionPerformed
         String productName = txtProductName.getText();
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        product = productDao.GetProduct(productName);
+        product = api.GetProduct(productName);
 
         if (product.getDescription() != null) {
             int stock = Integer.parseInt(txtStock.getText());

@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.SaleDAO;
+import com.sistema.gestao.loja.bs.api.service.VendaApiService;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -149,8 +150,8 @@ public class DailyAmount extends javax.swing.JDialog {
         
         double dailyAmount;
         
-        SaleDAO saleDao = new SaleDAO();
-        dailyAmount = saleDao.dailyAmount(date);
+        VendaApiService api = new VendaApiService();
+        dailyAmount = api.dailyAmount(date);
         txtDailyAmount.setText("R$ " + String.valueOf(dailyAmount));
         
     }//GEN-LAST:event_btnSearchActionPerformed

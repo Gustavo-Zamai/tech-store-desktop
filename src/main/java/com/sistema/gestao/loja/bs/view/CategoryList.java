@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -16,9 +17,9 @@ import javax.swing.table.DefaultTableModel;
 public class CategoryList extends javax.swing.JFrame {
     
     public void listCategory() {
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
 
-        List<Category> list = categoryDao.ListCategory();
+        List<Category> list = api.ListCategory();
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -160,9 +161,9 @@ public class CategoryList extends javax.swing.JFrame {
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
         String fullname = "%" + txtSearchName.getText() + "%";
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
 
-        List<Category> list = categoryDao.FilterCategory(fullname);
+        List<Category> list = api.FilterCategory(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);
@@ -175,9 +176,9 @@ public class CategoryList extends javax.swing.JFrame {
 
     private void btnSearchCustomerListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerListActionPerformed
         String fullname = "%" + txtSearchName.getText() + "%";
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService api = new CategoriaApiService();
 
-        List<Category> list = categoryDao.FilterCategory(fullname);
+        List<Category> list = api.FilterCategory(fullname);
 
         DefaultTableModel data = (DefaultTableModel) tableCustomer.getModel();
         data.setNumRows(0);

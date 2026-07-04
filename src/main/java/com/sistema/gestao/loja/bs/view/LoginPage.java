@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.EmployeeDAO;
+import com.sistema.gestao.loja.bs.api.service.FuncionarioApiService;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.event.KeyEvent;
@@ -154,8 +155,8 @@ public class LoginPage extends javax.swing.JFrame {
             email = txtEmail.getText();
             passwd = txtPasswd.getText();
 
-            EmployeeDAO employeeDao = new EmployeeDAO();
-            employeeDao.login(email, passwd);
+            FuncionarioApiService api = new FuncionarioApiService();
+            api.login(email, passwd);
             this.dispose();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Houve um erro ao tentar logar: " + e.getMessage());
@@ -173,8 +174,8 @@ public class LoginPage extends javax.swing.JFrame {
                 email = txtEmail.getText();
                 passwd = txtPasswd.getText();
 
-                EmployeeDAO employeeDao = new EmployeeDAO();
-                employeeDao.login(email, passwd);
+                FuncionarioApiService api = new FuncionarioApiService();
+                api.login(email, passwd);
                 this.dispose();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "Houve um erro ao tentar logar: " + e.getMessage());

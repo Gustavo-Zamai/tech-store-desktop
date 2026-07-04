@@ -5,8 +5,10 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
-import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.model.Supplier;
@@ -23,9 +25,9 @@ import javax.swing.table.DefaultTableModel;
 public class ProductFormulary extends javax.swing.JFrame {
 
     /*public void listProduct() {
-        ProductDAO productDao = new ProductDAO();
+        ProductDAO api = new ProductDAO();
 
-        List<Product> list = productDao.ListProduct();
+        List<Product> list = api.ListProduct();
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -77,6 +79,11 @@ public class ProductFormulary extends javax.swing.JFrame {
         txtPrice = new javax.swing.JTextField();
         btnAddCategory = new javax.swing.JButton();
         btnAddSupplier = new javax.swing.JButton();
+        txtPurchasePrice = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        txtMinimumStock = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        chkActive = new javax.swing.JCheckBox();
         btnSaveCustomer = new javax.swing.JButton();
         btnEditCustomer = new javax.swing.JButton();
         btnDeleteCustomer = new javax.swing.JButton();
@@ -100,7 +107,6 @@ public class ProductFormulary extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\product_48px.png")); // NOI18N
         jLabel1.setText("Cadastro de Produtos");
         jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         jLabel1.setIconTextGap(20);
@@ -142,7 +148,6 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnSearchCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnSearchCustomer.setForeground(new java.awt.Color(25, 25, 112));
-        btnSearchCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\search_32px.png")); // NOI18N
         btnSearchCustomer.setText("Pesquisar");
         btnSearchCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -158,7 +163,7 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(25, 25, 112));
-        jLabel9.setText("Quantidade em Estoque:");
+        jLabel9.setText("Quantidade Mínima em Estoque:");
 
         txtStock.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         txtStock.addActionListener(new java.awt.event.ActionListener() {
@@ -180,6 +185,11 @@ public class ProductFormulary extends javax.swing.JFrame {
         cbSupplier.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 cbSupplierMouseClicked(evt);
+            }
+        });
+        cbSupplier.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbSupplierActionPerformed(evt);
             }
         });
 
@@ -209,7 +219,7 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         jLabel10.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(25, 25, 112));
-        jLabel10.setText("Preço:");
+        jLabel10.setText("Preço Venda:");
 
         txtPrice.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         txtPrice.addActionListener(new java.awt.event.ActionListener() {
@@ -220,7 +230,6 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnAddCategory.setFont(new java.awt.Font("SansSerif", 0, 10)); // NOI18N
         btnAddCategory.setForeground(new java.awt.Color(25, 25, 112));
-        btnAddCategory.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\add_sign_16px.png")); // NOI18N
         btnAddCategory.setText("Adicionar Categoria");
         btnAddCategory.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         btnAddCategory.addActionListener(new java.awt.event.ActionListener() {
@@ -231,12 +240,33 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnAddSupplier.setFont(new java.awt.Font("SansSerif", 0, 10)); // NOI18N
         btnAddSupplier.setForeground(new java.awt.Color(25, 25, 112));
-        btnAddSupplier.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\add_sign_16px.png")); // NOI18N
         btnAddSupplier.setText("Adicionar Fornecedor");
         btnAddSupplier.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         btnAddSupplier.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAddSupplierActionPerformed(evt);
+            }
+        });
+
+        txtPurchasePrice.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtPurchasePrice.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPurchasePriceActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(25, 25, 112));
+        jLabel11.setText("Preço Compra:");
+
+        jLabel15.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        jLabel15.setForeground(new java.awt.Color(25, 25, 112));
+        jLabel15.setText("Quantidade em Estoque:");
+
+        chkActive.setText("Produto Ativo");
+        chkActive.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkActiveActionPerformed(evt);
             }
         });
 
@@ -260,34 +290,43 @@ public class ProductFormulary extends javax.swing.JFrame {
                                 .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(txtDescription)
                                     .addComponent(txtName, javax.swing.GroupLayout.DEFAULT_SIZE, 533, Short.MAX_VALUE))
-                                .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(panelPersonalDataLayout.createSequentialGroup()
-                                        .addGap(249, 249, 249)
-                                        .addComponent(btnSearchCustomer)
-                                        .addGap(0, 0, Short.MAX_VALUE))
-                                    .addGroup(panelPersonalDataLayout.createSequentialGroup()
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jLabel9)
-                                        .addGap(28, 28, 28)
-                                        .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                .addGap(249, 249, 249)
+                                .addComponent(btnSearchCustomer)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                     .addGroup(panelPersonalDataLayout.createSequentialGroup()
-                        .addComponent(jLabel14)
-                        .addGap(18, 18, 18)
-                        .addComponent(cbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 542, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnAddCategory)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(panelPersonalDataLayout.createSequentialGroup()
+                                .addComponent(jLabel13)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cbSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, 533, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnAddSupplier))
+                            .addGroup(panelPersonalDataLayout.createSequentialGroup()
+                                .addComponent(jLabel14)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 542, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(28, 28, 28)
+                                .addComponent(btnAddCategory))
+                            .addGroup(panelPersonalDataLayout.createSequentialGroup()
+                                .addComponent(jLabel10)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel11)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(panelPersonalDataLayout.createSequentialGroup()
-                        .addComponent(jLabel13)
+                        .addComponent(jLabel15)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(41, 41, 41)
+                        .addComponent(jLabel9)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(cbSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, 533, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnAddSupplier)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
-                        .addComponent(jLabel10)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
+                        .addComponent(txtMinimumStock, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 157, Short.MAX_VALUE)
+                        .addComponent(chkActive)
+                        .addGap(108, 108, 108))))
         );
         panelPersonalDataLayout.setVerticalGroup(
             panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -301,34 +340,40 @@ public class ProductFormulary extends javax.swing.JFrame {
                     .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearchCustomer))
-                .addGap(24, 24, 24)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33)
-                .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(cbSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnAddSupplier)))
-                .addGap(35, 35, 35)
+                    .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cbSupplier, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAddSupplier))
+                .addGap(12, 12, 12)
+                .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cbCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddCategory))
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addGap(31, 31, 31)
+                .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPurchasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelPersonalDataLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMinimumStock, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkActive))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         tabbedPanel.addTab("Dados dos Produtos", panelPersonalData);
 
         btnSaveCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnSaveCustomer.setForeground(new java.awt.Color(25, 25, 112));
-        btnSaveCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\add_24px.png")); // NOI18N
         btnSaveCustomer.setText("Salvar");
         btnSaveCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -338,7 +383,6 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnEditCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnEditCustomer.setForeground(new java.awt.Color(25, 25, 112));
-        btnEditCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\edit_24px.png")); // NOI18N
         btnEditCustomer.setText("Alterar");
         btnEditCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -348,7 +392,6 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnDeleteCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnDeleteCustomer.setForeground(new java.awt.Color(25, 25, 112));
-        btnDeleteCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\remove_24px.png")); // NOI18N
         btnDeleteCustomer.setText("Apagar");
         btnDeleteCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -358,7 +401,6 @@ public class ProductFormulary extends javax.swing.JFrame {
 
         btnNewCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnNewCustomer.setForeground(new java.awt.Color(25, 25, 112));
-        btnNewCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\clean_24px.png")); // NOI18N
         btnNewCustomer.setText("Limpar");
         btnNewCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -373,29 +415,29 @@ public class ProductFormulary extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(tabbedPanel)
             .addGroup(layout.createSequentialGroup()
-                .addGap(95, 95, 95)
+                .addGap(97, 97, 97)
                 .addComponent(btnNewCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(119, 119, 119)
                 .addComponent(btnSaveCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(123, 123, 123)
+                .addGap(124, 124, 124)
                 .addComponent(btnEditCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(166, 166, 166)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnDeleteCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50))
+                .addGap(53, 53, 53))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(tabbedPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tabbedPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnNewCustomer)
                     .addComponent(btnSaveCustomer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnNewCustomer)
                     .addComponent(btnEditCustomer)
                     .addComponent(btnDeleteCustomer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(14, 14, 14))
+                .addGap(15, 15, 15))
         );
 
         pack();
@@ -404,7 +446,7 @@ public class ProductFormulary extends javax.swing.JFrame {
 
     private void btnSaveCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setName(txtName.getText());
@@ -413,9 +455,15 @@ public class ProductFormulary extends javax.swing.JFrame {
         product.setAmount(Integer.parseInt(txtStock.getText()));
         product.setSupplier((Supplier) cbSupplier.getSelectedItem());
         product.setCategory((Category) cbCategory.getSelectedItem());
+        product.setPurchasePrice(txtPurchasePrice.getText().isBlank() ? 0 : Double.parseDouble(txtPurchasePrice.getText()));
+        product.setMinimumStock(txtMinimumStock.getText().isBlank() ? 0 : Integer.parseInt(txtMinimumStock.getText()));
+        product.setActive(chkActive.isSelected());
 
-        productDao.SaveProduct(product);
+        api.SaveProduct(product);
         util.resetFields(panelPersonalData);
+        txtPurchasePrice.setText(null);
+        txtMinimumStock.setText(null);
+        chkActive.setSelected(true);
     }//GEN-LAST:event_btnSaveCustomerActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -424,7 +472,7 @@ public class ProductFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setName(txtName.getText());
@@ -434,32 +482,41 @@ public class ProductFormulary extends javax.swing.JFrame {
         product.setSupplier((Supplier) cbSupplier.getSelectedItem());
         product.setCategory((Category) cbCategory.getSelectedItem());
         product.setId(Integer.parseInt(txtCod.getText()));
+        product.setPurchasePrice(txtPurchasePrice.getText().isBlank() ? 0 : Double.parseDouble(txtPurchasePrice.getText()));
+        product.setMinimumStock(txtMinimumStock.getText().isBlank() ? 0 : Integer.parseInt(txtMinimumStock.getText()));
+        product.setActive(chkActive.isSelected());
 
-        productDao.EditProduct(product);
+        api.EditProduct(product);
 
         util.resetFields(panelPersonalData);
+        txtPurchasePrice.setText(null);
+        txtMinimumStock.setText(null);
+        chkActive.setSelected(true);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setId(Integer.parseInt(txtCod.getText()));
-        productDao.DeleteProduct(product);
+        api.DeleteProduct(product);
         util.resetFields(panelPersonalData);
+        txtPurchasePrice.setText(null);
+        txtMinimumStock.setText(null);
+        chkActive.setSelected(true);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         String productName = txtName.getText();
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService apiProduto = new ProdutoApiService();
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService apiFornecedor = new FornecedorApiService();
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService apiCategoria = new CategoriaApiService();
 
-        product = productDao.GetProduct(productName);
+        product = apiProduto.GetProduct(productName);
         // check the name has a value
         if (product.getName() != null) {
             txtCod.setText(String.valueOf(product.getId()));
@@ -467,11 +524,14 @@ public class ProductFormulary extends javax.swing.JFrame {
             txtDescription.setText(product.getDescription());
             txtPrice.setText(String.valueOf(product.getPrice()));
             txtStock.setText(String.valueOf(product.getAmount()));
+            txtPurchasePrice.setText(String.valueOf(product.getPurchasePrice()));
+            txtMinimumStock.setText(String.valueOf(product.getMinimumStock()));
+            chkActive.setSelected(product.isActive());
 
-            supplier = supplierDao.GetSupplier(product.getSupplier().getFullname());
+            supplier = apiFornecedor.GetSupplier(product.getSupplier().getFullname());
             cbSupplier.getModel().setSelectedItem(supplier);
 
-            category = categoryDao.GetCategory(product.getCategory().getDescription());
+            category = apiCategoria.GetCategory(product.getCategory().getDescription());
             cbCategory.getModel().setSelectedItem(category);
         } else {
             JOptionPane.showMessageDialog(null, "Produto não encontrado!");
@@ -482,13 +542,13 @@ public class ProductFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String productName = txtName.getText();
             Product product = new Product();
-            ProductDAO productDao = new ProductDAO();
+            ProdutoApiService apiProduto = new ProdutoApiService();
             Supplier supplier = new Supplier();
-            SupplierDAO supplierDao = new SupplierDAO();
+            FornecedorApiService apiFornecedor = new FornecedorApiService();
             Category category = new Category();
-            CategoryDAO categoryDao = new CategoryDAO();
+            CategoriaApiService apiCategoria = new CategoriaApiService();
 
-            product = productDao.GetProduct(productName);
+            product = apiProduto.GetProduct(productName);
             // check the name has a value
             if (product.getName() != null) {
                 txtCod.setText(String.valueOf(product.getId()));
@@ -496,11 +556,14 @@ public class ProductFormulary extends javax.swing.JFrame {
                 txtDescription.setText(product.getDescription());
                 txtPrice.setText(String.valueOf(product.getPrice()));
                 txtStock.setText(String.valueOf(product.getAmount()));
+                txtPurchasePrice.setText(String.valueOf(product.getPurchasePrice()));
+                txtMinimumStock.setText(String.valueOf(product.getMinimumStock()));
+                chkActive.setSelected(product.isActive());
 
-                supplier = supplierDao.GetSupplier(product.getSupplier().getFullname());
+                supplier = apiFornecedor.GetSupplier(product.getSupplier().getFullname());
                 cbSupplier.getModel().setSelectedItem(supplier);
 
-                category = categoryDao.GetCategory(product.getCategory().getDescription());
+                category = apiCategoria.GetCategory(product.getCategory().getDescription());
                 cbCategory.getModel().setSelectedItem(category);
             } else {
                 JOptionPane.showMessageDialog(null, "Produto não encontrado!");
@@ -535,8 +598,8 @@ public class ProductFormulary extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddSupplierActionPerformed
 
     private void cbSupplierMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_cbSupplierMouseClicked
-        SupplierDAO supplierDao = new SupplierDAO();
-        List<Supplier> list = supplierDao.ListSupplier();
+        FornecedorApiService api = new FornecedorApiService();
+        List<Supplier> list = api.ListSupplier();
         cbSupplier.removeAllItems();
         for (Supplier supplier : list) {
             cbSupplier.addItem(supplier);
@@ -544,8 +607,8 @@ public class ProductFormulary extends javax.swing.JFrame {
     }//GEN-LAST:event_cbSupplierMouseClicked
 
     private void cbCategoryMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_cbCategoryMouseClicked
-        CategoryDAO categoryDao = new CategoryDAO();
-        List<Category> list = categoryDao.ListCategory();
+        CategoriaApiService api = new CategoriaApiService();
+        List<Category> list = api.ListCategory();
         cbCategory.removeAllItems();
         for (Category category : list) {
             cbCategory.addItem(category);
@@ -555,7 +618,22 @@ public class ProductFormulary extends javax.swing.JFrame {
     private void btnNewCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNewCustomerActionPerformed
         Utils util = new Utils();
         util.resetFields(panelPersonalData);
+        txtPurchasePrice.setText(null);
+        txtMinimumStock.setText(null);
+        chkActive.setSelected(true);
     }//GEN-LAST:event_btnNewCustomerActionPerformed
+
+    private void cbSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSupplierActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbSupplierActionPerformed
+
+    private void txtPurchasePriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPurchasePriceActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPurchasePriceActionPerformed
+
+    private void chkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkActiveActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_chkActiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -603,11 +681,14 @@ public class ProductFormulary extends javax.swing.JFrame {
     private javax.swing.JButton btnSearchCustomer;
     public javax.swing.JComboBox cbCategory;
     public javax.swing.JComboBox cbSupplier;
+    private javax.swing.JCheckBox chkActive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -618,8 +699,10 @@ public class ProductFormulary extends javax.swing.JFrame {
     private javax.swing.JTabbedPane tabbedPanel;
     public javax.swing.JTextField txtCod;
     public javax.swing.JTextField txtDescription;
+    private javax.swing.JTextField txtMinimumStock;
     public javax.swing.JTextField txtName;
     public javax.swing.JTextField txtPrice;
+    public javax.swing.JTextField txtPurchasePrice;
     public javax.swing.JTextField txtStock;
     // End of variables declaration//GEN-END:variables
 }

@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CustomerDAO;
+import com.sistema.gestao.loja.bs.api.service.ClienteApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.awt.event.KeyEvent;
@@ -439,8 +440,8 @@ public class CustomersFormulary extends javax.swing.JFrame {
         customer.setCity(txtCity.getText());
         customer.setState(cbUF.getSelectedItem().toString());
 
-        CustomerDAO customerDao = new CustomerDAO();
-        customerDao.SaveCustomer(customer);
+        ClienteApiService api = new ClienteApiService();
+        api.SaveCustomer(customer);
 
         Utils util = new Utils();
         util.resetFields(panelPersonalData);
@@ -449,9 +450,9 @@ public class CustomersFormulary extends javax.swing.JFrame {
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         String fullname = txtName.getText();
         Customer customer = new Customer();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
 
-        customer = customerDao.GetCustomer(fullname);
+        customer = api.GetCustomer(fullname);
         // check the name has a value
         if (customer.getFullname() != null) {
             txtCod.setText(String.valueOf(customer.getId()));
@@ -484,9 +485,9 @@ public class CustomersFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String fullname = txtName.getText();
             Customer customer = new Customer();
-            CustomerDAO customerDao = new CustomerDAO();
+            ClienteApiService api = new ClienteApiService();
 
-            customer = customerDao.GetCustomer(fullname);
+            customer = api.GetCustomer(fullname);
             // check the name has a value
             if (customer.getFullname() != null) {
                 txtCod.setText(String.valueOf(customer.getId()));
@@ -508,7 +509,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Customer customer = new Customer();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
         Utils util = new Utils();
 
         customer.setFullname(txtName.getText());
@@ -523,18 +524,18 @@ public class CustomersFormulary extends javax.swing.JFrame {
         customer.setState(cbUF.getSelectedItem().toString());
         customer.setId(Integer.valueOf(txtCod.getText()));
 
-        customerDao.EditCustomer(customer);
+        api.EditCustomer(customer);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Customer customer = new Customer();
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService api = new ClienteApiService();
         Utils util = new Utils();
         
         customer.setId(Integer.valueOf(txtCod.getText()));
-        customerDao.DeleteCustomer(customer);
+        api.DeleteCustomer(customer);
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 

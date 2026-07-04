@@ -7,6 +7,8 @@ package com.sistema.gestao.loja.bs.view;
 import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SaleDAO;
 import com.sistema.gestao.loja.bs.DAO.SaleItemDAO;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
+import com.sistema.gestao.loja.bs.api.service.VendaApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import com.sistema.gestao.loja.bs.model.Employee;
 import com.sistema.gestao.loja.bs.model.Product;
@@ -218,7 +220,7 @@ public class PaymentFormulary extends javax.swing.JFrame {
         
         if(valuePaid >= total) {
             Sale sale = new Sale();
-            SaleDAO saleDao = new SaleDAO();
+            VendaApiService api = new VendaApiService();
             
             sale.setCustomer(customer);
             
@@ -229,38 +231,25 @@ public class PaymentFormulary extends javax.swing.JFrame {
             
             sale.setTotal(total);
             sale.setPaymentMethod(cbPaymentMethod.getSelectedItem().toString());
-            saleDao.save(sale);
-            
-            ///////////////////////////////////
-            sale.setId(saleDao.LastSaleId());
-            sale.getId();
-            //JOptionPane.showMessageDialog(null, "ID da última venda: " + sale.getId());
-            //////////////////////////////////
-            
-            for(int i = 0; i < products.getRowCount(); i++) {
-                int amountPurchased, amountStocked, newAmount;
-                Product product = new Product();
-                ProductDAO productDao = new ProductDAO();
-                SaleItem saleItem = new SaleItem();
-                SaleItemDAO saleItemDao = new SaleItemDAO();
-                
-                saleItem.setSale(sale);
-                
-                product.setId(Integer.parseInt(products.getValueAt(i, 0).toString()));
-                saleItem.setProduct(product);
-                
-                saleItem.setQuantity(Integer.parseInt(products.getValueAt(i, 2).toString()));
-                saleItem.setTotal(Double.parseDouble(products.getValueAt(i, 4).toString()));
 
-                amountPurchased = (Integer.parseInt(products.getValueAt(i, 2).toString()));
-                amountStocked = productDao.amountInStock(product.getId());
-                newAmount = (amountStocked - amountPurchased);
-                
-                productDao.removeOnStock(product.getId(), newAmount);
-                
-                saleItemDao.save(saleItem);
+            // Monta a lista de itens a partir da tabela "products" (o carrinho
+            // vindo do SaleFormulary). A API já registra a venda inteira com
+            // todos os itens e já decrementa o estoque de cada produto dentro
+            // dessa mesma chamada (ver VendaService.criar() na API) — por isso
+            // não repetimos a baixa de estoque manualmente aqui como era feito antes.
+            java.util.List<SaleItem> itens = new java.util.ArrayList<>();
+            for (int i = 0; i < products.getRowCount(); i++) {
+                Product itemProduct = new Product();
+                itemProduct.setId(Integer.parseInt(products.getValueAt(i, 0).toString()));
 
+                SaleItem item = new SaleItem();
+                item.setProduct(itemProduct);
+                item.setQuantity(Integer.parseInt(products.getValueAt(i, 2).toString()));
+                item.setTotal(Double.parseDouble(products.getValueAt(i, 4).toString()));
+                itens.add(item);
             }
+
+            api.save(sale, itens);
         } else {
             JOptionPane.showMessageDialog(null, "Valor pago é menor que o valor total da venda");
         }

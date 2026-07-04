@@ -5,6 +5,7 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
 import com.sistema.gestao.loja.bs.model.Supplier;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.awt.event.KeyEvent;
@@ -413,7 +414,7 @@ public class SupplierFormulary extends javax.swing.JFrame {
 
     private void btnSaveCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveCustomerActionPerformed
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
         Utils util = new Utils();
 
         supplier.setFullname(txtName.getText());
@@ -427,7 +428,7 @@ public class SupplierFormulary extends javax.swing.JFrame {
         supplier.setCity(txtCity.getText());
         supplier.setState(cbUF.getSelectedItem().toString());
 
-        supplierDao.SaveSupplier(supplier);
+        api.SaveSupplier(supplier);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnSaveCustomerActionPerformed
@@ -435,9 +436,9 @@ public class SupplierFormulary extends javax.swing.JFrame {
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         String fullname = txtName.getText();
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
 
-        supplier = supplierDao.GetSupplier(fullname);
+        supplier = api.GetSupplier(fullname);
         // check the name has a value
         if (supplier.getFullname() != null) {
             txtCod.setText(String.valueOf(supplier.getId()));
@@ -470,9 +471,9 @@ public class SupplierFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String fullname = txtName.getText();
             Supplier supplier = new Supplier();
-            SupplierDAO supplierDao = new SupplierDAO();
+            FornecedorApiService api = new FornecedorApiService();
 
-            supplier = supplierDao.GetSupplier(fullname);
+            supplier = api.GetSupplier(fullname);
             // check the name has a value
             if (supplier.getFullname() != null) {
                 txtCod.setText(String.valueOf(supplier.getId()));
@@ -494,7 +495,7 @@ public class SupplierFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
         Utils util = new Utils();
 
         supplier.setFullname(txtName.getText());
@@ -509,18 +510,18 @@ public class SupplierFormulary extends javax.swing.JFrame {
         supplier.setState(cbUF.getSelectedItem().toString());
         supplier.setId(Integer.valueOf(txtCod.getText()));
 
-        supplierDao.EditSupplier(supplier);
+        api.EditSupplier(supplier);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService api = new FornecedorApiService();
         Utils util = new Utils();
 
         supplier.setId(Integer.valueOf(txtCod.getText()));
-        supplierDao.DeleteSupplier(supplier);
+        api.DeleteSupplier(supplier);
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 

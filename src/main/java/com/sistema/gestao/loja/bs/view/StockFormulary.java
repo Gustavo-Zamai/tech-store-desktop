@@ -1,9 +1,12 @@
 package com.sistema.gestao.loja.bs.view;
 
-import com.mysql.cj.util.Util;
+//import com.mysql.cj.util.Util;
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
 import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.model.Supplier;
@@ -357,7 +360,7 @@ public class StockFormulary extends javax.swing.JFrame {
 
     private void btnSaveCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setName(txtName.getText());
@@ -365,7 +368,7 @@ public class StockFormulary extends javax.swing.JFrame {
         product.setPrice(Double.parseDouble(txtAddStock.getText()));
         product.setAmount(Integer.parseInt(txtStock.getText()));
 
-        productDao.SaveProduct(product);
+        api.SaveProduct(product);
         util.resetFields(panelStock);
     }//GEN-LAST:event_btnSaveCustomerActionPerformed
 
@@ -380,7 +383,7 @@ public class StockFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setName(txtName.getText());
@@ -389,18 +392,18 @@ public class StockFormulary extends javax.swing.JFrame {
         product.setAmount(Integer.parseInt(txtStock.getText()));
         product.setId(Integer.parseInt(txtCod.getText()));
 
-        productDao.EditProduct(product);
+        api.EditProduct(product);
 
         util.resetFields(panelStock);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
         Utils util = new Utils();
 
         product.setId(Integer.parseInt(txtCod.getText()));
-        productDao.DeleteProduct(product);
+        api.DeleteProduct(product);
         util.resetFields(panelStock);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 
@@ -415,13 +418,13 @@ public class StockFormulary extends javax.swing.JFrame {
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         String productName = txtName.getText();
         Product product = new Product();
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService apiProduto = new ProdutoApiService();
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService apiFornecedor = new FornecedorApiService();
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService apiCategoria = new CategoriaApiService();
 
-        product = productDao.GetProduct(productName);
+        product = apiProduto.GetProduct(productName);
         // check the name has a value
         if (product.getName() != null) {
             txtCod.setText(String.valueOf(product.getId()));
@@ -438,13 +441,13 @@ public class StockFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String productName = txtName.getText();
             Product product = new Product();
-            ProductDAO productDao = new ProductDAO();
+            ProdutoApiService apiProduto = new ProdutoApiService();
             Supplier supplier = new Supplier();
-            SupplierDAO supplierDao = new SupplierDAO();
+            FornecedorApiService apiFornecedor = new FornecedorApiService();
             Category category = new Category();
-            CategoryDAO categoryDao = new CategoryDAO();
+            CategoriaApiService apiCategoria = new CategoriaApiService();;
 
-            product = productDao.GetProduct(productName);
+            product = apiProduto.GetProduct(productName);
             // check the name has a value
             if (product.getName() != null) {
                 txtCod.setText(String.valueOf(product.getId()));
@@ -470,8 +473,8 @@ public class StockFormulary extends javax.swing.JFrame {
             
             amountToStock = (amount + newAmount);
             
-            ProductDAO productDao = new ProductDAO();
-            productDao.addOnStock(idProduct, amountToStock);
+            ProdutoApiService api = new ProdutoApiService();
+            api.addOnStock(idProduct, amountToStock);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Ocorreu um erro ao adicionar o produto ao estoque: " + e.getMessage());
         }
@@ -492,8 +495,8 @@ public class StockFormulary extends javax.swing.JFrame {
             
             amountToStock = (amount - newAmount);
             
-            ProductDAO productDao = new ProductDAO();
-            productDao.addOnStock(idProduct, amountToStock);
+            ProdutoApiService api = new ProdutoApiService();
+            api.addOnStock(idProduct, amountToStock);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Ocorreu um erro ao adicionar o produto ao estoque: " + e.getMessage());
         }

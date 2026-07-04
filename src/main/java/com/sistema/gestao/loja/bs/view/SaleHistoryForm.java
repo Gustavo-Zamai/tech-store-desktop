@@ -2,6 +2,7 @@ package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.SaleDAO;
 import com.sistema.gestao.loja.bs.DAO.SaleItemDAO;
+import com.sistema.gestao.loja.bs.api.service.VendaApiService;
 import com.sistema.gestao.loja.bs.model.Sale;
 import com.sistema.gestao.loja.bs.model.SaleItem;
 import java.time.LocalDate;
@@ -182,8 +183,8 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         LocalDate initalDate = LocalDate.parse(txtInitialDate.getText(), format);
         LocalDate finalDate = LocalDate.parse(txtFinalDate.getText(), format);
 
-        SaleDAO saleDao = new SaleDAO();
-        List<Sale> list = saleDao.saleHistory(initalDate, finalDate);
+        VendaApiService api = new VendaApiService();
+        List<Sale> list = api.saleHistory(initalDate, finalDate);
 
         DefaultTableModel saleHistory = (DefaultTableModel) saleHistoryTable.getModel();
         saleHistory.setNumRows(0);
@@ -199,7 +200,7 @@ public class SaleHistoryForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void saleHistoryTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_saleHistoryTableMouseClicked
-        SaleDetailForm saleHistoryForm = new SaleDetailForm();
+        /*SaleDetailForm saleHistoryForm = new SaleDetailForm();
         saleHistoryForm.setVisible(rootPaneCheckingEnabled);
         saleHistoryForm.txtSaleId.setText(saleHistoryTable.getValueAt(saleHistoryTable.getSelectedRow(), 0) .toString());
         saleHistoryForm.txtName.setText(saleHistoryTable.getValueAt(saleHistoryTable.getSelectedRow(), 1) .toString());
@@ -210,8 +211,8 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         // buscar baseado no id da venda
         int idSale = Integer.valueOf(saleHistoryForm.txtSaleId.getText());
         
-        SaleItemDAO saleItemDao = new SaleItemDAO();
-        List<SaleItem> list = saleItemDao.saleItemList(idSale);
+        VendaApiService api = new VendaApiService();
+        //List<SaleItem> list = api.saleItemList(idSale); CORRIGIR ESSA LINHA
         DefaultTableModel data = (DefaultTableModel)saleHistoryForm.detailTable.getModel(); 
         for(SaleItem item : list){
             data.addRow(new Object []{
@@ -226,7 +227,7 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         
         saleHistoryForm.setVisible(true);
         //dispose();
-
+*/
     }//GEN-LAST:event_saleHistoryTableMouseClicked
 
     /**

@@ -5,12 +5,11 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.EmployeeDAO;
+import com.sistema.gestao.loja.bs.api.service.FuncionarioApiService;
 import com.sistema.gestao.loja.bs.model.Employee;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.awt.event.KeyEvent;
-import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -468,7 +467,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
 
     private void btnSaveCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveCustomerActionPerformed
         Employee employee = new Employee();
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
         Utils util = new Utils();
 
         employee.setFullname(txtName.getText());
@@ -485,7 +484,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         employee.setCity(txtCity.getText());
         employee.setState(cbUF.getSelectedItem().toString());
 
-        employeeDao.SaveEmployee(employee);
+        api.SaveEmployee(employee);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnSaveCustomerActionPerformed
@@ -493,9 +492,9 @@ public class EmployeeFormulary extends javax.swing.JFrame {
     private void btnSearchCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerActionPerformed
         String fullname = txtName.getText();
         Employee employee = new Employee();
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
 
-        employee = employeeDao.GetEmployee(fullname);
+        employee = api.GetEmployee(fullname);
         // check the name has a value
         if (employee.getFullname() != null) {
             txtCod.setText(String.valueOf(employee.getId()));
@@ -531,9 +530,9 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) {
             String fullname = txtName.getText();
             Employee employee = new Employee();
-            EmployeeDAO employeeDao = new EmployeeDAO();
+            FuncionarioApiService api = new FuncionarioApiService();;
 
-            employee = employeeDao.GetEmployee(fullname);
+            employee = api.GetEmployee(fullname);
             // check the name has a value
             if (employee.getFullname() != null) {
                 txtCod.setText(String.valueOf(employee.getId()));
@@ -558,7 +557,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
 
     private void btnEditCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditCustomerActionPerformed
         Employee employee = new Employee();
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
         Utils util = new Utils();
 
         employee.setFullname(txtName.getText());
@@ -576,18 +575,18 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         employee.setState(cbUF.getSelectedItem().toString());
         employee.setId(Integer.valueOf(txtCod.getText()));
 
-        employeeDao.EditEmployee(employee);
+        api.EditEmployee(employee);
 
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnEditCustomerActionPerformed
 
     private void btnDeleteCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteCustomerActionPerformed
         Employee employee = new Employee();
-        EmployeeDAO employeeDao = new EmployeeDAO();
+        FuncionarioApiService api = new FuncionarioApiService();
         Utils util = new Utils();
 
         employee.setId(Integer.valueOf(txtCod.getText()));
-        employeeDao.DeleteEmployee(employee);
+        api.DeleteEmployee(employee);
         util.resetFields(panelPersonalData);
     }//GEN-LAST:event_btnDeleteCustomerActionPerformed
 

@@ -5,8 +5,10 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.CategoryDAO;
-import com.sistema.gestao.loja.bs.DAO.ProductDAO;
 import com.sistema.gestao.loja.bs.DAO.SupplierDAO;
+import com.sistema.gestao.loja.bs.api.service.CategoriaApiService;
+import com.sistema.gestao.loja.bs.api.service.FornecedorApiService;
+import com.sistema.gestao.loja.bs.api.service.ProdutoApiService;
 import com.sistema.gestao.loja.bs.model.Category;
 import com.sistema.gestao.loja.bs.model.Product;
 import com.sistema.gestao.loja.bs.model.Supplier;
@@ -19,9 +21,9 @@ import javax.swing.table.DefaultTableModel;
  */
 public class ProductList extends javax.swing.JFrame {
     public void listProduct() {
-        ProductDAO productDao = new ProductDAO();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.ListProduct();
+        List<Product> list = api.ListProduct();
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -197,10 +199,10 @@ public class ProductList extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSearchNameActionPerformed
 
     private void txtSearchNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchNameKeyReleased
-        String productName = "%" + txtSearchName.getText() + "%";
-        ProductDAO productDao = new ProductDAO();
+        String productName = txtSearchName.getText();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = api.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -217,10 +219,10 @@ public class ProductList extends javax.swing.JFrame {
     }//GEN-LAST:event_txtSearchNameKeyReleased
 
     private void btnSearchCustomerListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchCustomerListActionPerformed
-        String productName = "%" + txtSearchName.getText() + "%";
-        ProductDAO productDao = new ProductDAO();
+        String productName = txtSearchName.getText();
+        ProdutoApiService api = new ProdutoApiService();
 
-        List<Product> list = productDao.FilterProducts(productName);
+        List<Product> list = api.FilterProducts(productName);
 
         DefaultTableModel data = (DefaultTableModel) tableProduct.getModel();
         data.setNumRows(0);
@@ -238,9 +240,9 @@ public class ProductList extends javax.swing.JFrame {
 
     private void tableProductMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableProductMouseClicked
         Supplier supplier = new Supplier();
-        SupplierDAO supplierDao = new SupplierDAO();
+        FornecedorApiService apiFornecedor = new FornecedorApiService();
         Category category = new Category();
-        CategoryDAO categoryDao = new CategoryDAO();
+        CategoriaApiService apiCategoria = new CategoriaApiService();
         
         ProductFormulary product = new ProductFormulary();
 
@@ -251,11 +253,11 @@ public class ProductList extends javax.swing.JFrame {
         product.txtPrice.setText(tableProduct.getValueAt(tableProduct.getSelectedRow(), 3).toString());
         product.txtStock.setText(tableProduct.getValueAt(tableProduct.getSelectedRow(), 4).toString());
 
-        supplier = supplierDao.GetSupplier(tableProduct.getValueAt(tableProduct.getSelectedRow(), 5).toString());
+        supplier = apiFornecedor.GetSupplier(tableProduct.getValueAt(tableProduct.getSelectedRow(), 5).toString());
         product.cbSupplier.removeAllItems();
         product.cbSupplier.getModel().setSelectedItem(supplier);
 
-        category = categoryDao.GetCategory(tableProduct.getValueAt(tableProduct.getSelectedRow(), 6).toString());
+        category = apiCategoria.GetCategory(tableProduct.getValueAt(tableProduct.getSelectedRow(), 6).toString());
         product.cbCategory.removeAllItems();
         product.cbCategory.getModel().setSelectedItem(category);
         

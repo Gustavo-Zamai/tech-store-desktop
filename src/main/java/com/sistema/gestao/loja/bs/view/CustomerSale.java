@@ -4,7 +4,7 @@
  */
 package com.sistema.gestao.loja.bs.view;
 
-import com.sistema.gestao.loja.bs.DAO.CustomerDAO;
+import com.sistema.gestao.loja.bs.api.service.ClienteApiService;
 import com.sistema.gestao.loja.bs.model.Customer;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -16,7 +16,7 @@ import javax.swing.table.DefaultTableModel;
 public class CustomerSale extends javax.swing.JFrame {
 
     public void listClients() {
-        CustomerDAO customerDao = new CustomerDAO();
+        ClienteApiService customerDao = new ClienteApiService();
 
         List<Customer> list = customerDao.ListCustomers();
 
