@@ -5,7 +5,9 @@
 package com.sistema.gestao.loja.bs.view;
 
 import com.sistema.gestao.loja.bs.DAO.EmployeeDAO;
+import com.sistema.gestao.loja.bs.api.service.EmpresaApiService;
 import com.sistema.gestao.loja.bs.api.service.FuncionarioApiService;
+import com.sistema.gestao.loja.bs.model.Company;
 import com.sistema.gestao.loja.bs.model.Employee;
 import com.sistema.gestao.loja.bs.utils.Utils;
 import java.awt.event.KeyEvent;
@@ -63,6 +65,9 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         tabbedPanel = new javax.swing.JTabbedPane();
         panelPersonalData = new javax.swing.JPanel();
+        panelCompanyData = new javax.swing.JPanel();
+        jLabelCompany = new javax.swing.JLabel();
+        cbCompany = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         txtCod = new javax.swing.JTextField();
         txtName = new javax.swing.JTextField();
@@ -101,7 +106,6 @@ public class EmployeeFormulary extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Formulário de Funcionários");
-        setBackground(new java.awt.Color(255, 255, 255));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
@@ -133,11 +137,9 @@ public class EmployeeFormulary extends javax.swing.JFrame {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        tabbedPanel.setBackground(new java.awt.Color(255, 255, 255));
         tabbedPanel.setForeground(new java.awt.Color(25, 25, 112));
         tabbedPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        panelPersonalData.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(25, 25, 112));
@@ -389,6 +391,25 @@ public class EmployeeFormulary extends javax.swing.JFrame {
 
         tabbedPanel.addTab("Dados Pessoais", panelPersonalData);
 
+        panelCompanyData.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabelCompany.setFont(new java.awt.Font("SansSerif", 0, 12));
+        jLabelCompany.setForeground(new java.awt.Color(25, 25, 112));
+        jLabelCompany.setText("Empresa:");
+        jLabelCompany.setPreferredSize(new java.awt.Dimension(80, 20));
+
+        carregarEmpresas();
+
+        javax.swing.JPanel companyRow = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
+        companyRow.setBackground(new java.awt.Color(255, 255, 255));
+        companyRow.add(jLabelCompany);
+        companyRow.add(cbCompany);
+
+        panelCompanyData.setLayout(new javax.swing.BoxLayout(panelCompanyData, javax.swing.BoxLayout.Y_AXIS));
+        panelCompanyData.add(companyRow);
+
+        tabbedPanel.addTab("Empresa", panelCompanyData);
+
         btnSaveCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnSaveCustomer.setForeground(new java.awt.Color(25, 25, 112));
         btnSaveCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\add_24px.png")); // NOI18N
@@ -483,6 +504,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         employee.setHood(txtHood.getText());
         employee.setCity(txtCity.getText());
         employee.setState(cbUF.getSelectedItem().toString());
+        employee.setCompany((Company) cbCompany.getSelectedItem());
 
         api.SaveEmployee(employee);
 
@@ -511,6 +533,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
             txtHood.setText(employee.getHood());
             txtCity.setText(employee.getCity());
             cbUF.setSelectedItem(employee.getState());
+            selectCompanyById(employee.getCompany() != null ? employee.getCompany().getId() : 0);
         } else {
             JOptionPane.showMessageDialog(null, "Funcionário não encontrado!");
         }
@@ -520,7 +543,34 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         Utils util = new Utils();
 
         util.resetFields(panelPersonalData);
+        if (cbCompany.getItemCount() > 0) {
+            cbCompany.setSelectedIndex(0);
+        }
     }//GEN-LAST:event_btnNewCustomerActionPerformed
+
+    // Carrega as empresas cadastradas no combo. Chamado na montagem da tela.
+    private void carregarEmpresas() {
+        EmpresaApiService empresaApi = new EmpresaApiService();
+        java.util.List<Company> empresas = empresaApi.ListCompany();
+        cbCompany.removeAllItems();
+        if (empresas != null) {
+            for (Company c : empresas) {
+                cbCompany.addItem(c);
+            }
+        }
+    }
+
+    // Seleciona no combo a empresa com o id informado (usado ao buscar um
+    // funcionário já cadastrado, para refletir a empresa que ele pertence).
+    private void selectCompanyById(int id) {
+        for (int i = 0; i < cbCompany.getItemCount(); i++) {
+            Company c = cbCompany.getItemAt(i);
+            if (c != null && c.getId() == id) {
+                cbCompany.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         //ListEmployee();
@@ -549,6 +599,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
                 txtHood.setText(employee.getHood());
                 txtCity.setText(employee.getCity());
                 cbUF.setSelectedItem(employee.getState());
+                selectCompanyById(employee.getCompany() != null ? employee.getCompany().getId() : 0);
             } else {
                 JOptionPane.showMessageDialog(null, "Funcionário não encontrado!");
             }
@@ -573,6 +624,7 @@ public class EmployeeFormulary extends javax.swing.JFrame {
         employee.setHood(txtHood.getText());
         employee.setCity(txtCity.getText());
         employee.setState(cbUF.getSelectedItem().toString());
+        employee.setCompany((Company) cbCompany.getSelectedItem());
         employee.setId(Integer.valueOf(txtCod.getText()));
 
         api.EditEmployee(employee);
@@ -653,6 +705,9 @@ public class EmployeeFormulary extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JPanel panelPersonalData;
+    private javax.swing.JPanel panelCompanyData;
+    private javax.swing.JLabel jLabelCompany;
+    private javax.swing.JComboBox<Company> cbCompany;
     private javax.swing.JTabbedPane tabbedPanel;
     public javax.swing.JTextField txtAddress;
     public javax.swing.JFormattedTextField txtCep;

@@ -8,6 +8,7 @@ import com.sistema.gestao.loja.bs.model.SaleItem;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class SaleHistoryForm extends javax.swing.JFrame {
@@ -99,6 +100,11 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         btnPrintCustomer.setForeground(new java.awt.Color(25, 25, 112));
         btnPrintCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\printer_32px.png")); // NOI18N
         btnPrintCustomer.setText("Imprimir");
+        btnPrintCustomer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrintCustomerActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -200,7 +206,7 @@ public class SaleHistoryForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void saleHistoryTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_saleHistoryTableMouseClicked
-        /*SaleDetailForm saleHistoryForm = new SaleDetailForm();
+        SaleDetailForm saleHistoryForm = new SaleDetailForm();
         saleHistoryForm.setVisible(rootPaneCheckingEnabled);
         saleHistoryForm.txtSaleId.setText(saleHistoryTable.getValueAt(saleHistoryTable.getSelectedRow(), 0) .toString());
         saleHistoryForm.txtName.setText(saleHistoryTable.getValueAt(saleHistoryTable.getSelectedRow(), 1) .toString());
@@ -212,7 +218,7 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         int idSale = Integer.valueOf(saleHistoryForm.txtSaleId.getText());
         
         VendaApiService api = new VendaApiService();
-        //List<SaleItem> list = api.saleItemList(idSale); CORRIGIR ESSA LINHA
+        List<SaleItem> list = api.getSaleItems(idSale);
         DefaultTableModel data = (DefaultTableModel)saleHistoryForm.detailTable.getModel(); 
         for(SaleItem item : list){
             data.addRow(new Object []{
@@ -227,8 +233,18 @@ public class SaleHistoryForm extends javax.swing.JFrame {
         
         saleHistoryForm.setVisible(true);
         //dispose();
-*/
+
     }//GEN-LAST:event_saleHistoryTableMouseClicked
+
+    private void btnPrintCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+        int linha = saleHistoryTable.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(null, "Selecione uma venda na tabela para imprimir.");
+            return;
+        }
+        int idSale = Integer.parseInt(saleHistoryTable.getValueAt(linha, 0).toString());
+        new com.sistema.gestao.loja.bs.reports.ReprintReport(idSale);
+    }
 
     /**
      * @param args the command line arguments

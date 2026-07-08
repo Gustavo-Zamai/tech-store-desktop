@@ -119,4 +119,14 @@ public class ClienteRequest {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+
+    private Integer indicadorIe;
+
+    public Integer getIndicadorIe() {
+        return indicadorIe;
+    }
+
+    public void setIndicadorIe(Integer indicadorIe) {
+        this.indicadorIe = indicadorIe;
+    }
 }

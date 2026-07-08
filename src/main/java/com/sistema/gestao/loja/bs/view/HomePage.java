@@ -78,6 +78,11 @@ public class HomePage extends javax.swing.JFrame {
         exitMenu = new javax.swing.JMenu();
         logoff = new javax.swing.JMenuItem();
         exit = new javax.swing.JMenuItem();
+        themeMenu = new javax.swing.JMenu();
+        themeToggle = new javax.swing.JMenuItem();
+        companyMenu = new javax.swing.JMenu();
+        companyList = new javax.swing.JMenuItem();
+        companyNew = new javax.swing.JMenuItem();
 
         javax.swing.GroupLayout jFrame1Layout = new javax.swing.GroupLayout(jFrame1.getContentPane());
         jFrame1.getContentPane().setLayout(jFrame1Layout);
@@ -399,6 +404,48 @@ public class HomePage extends javax.swing.JFrame {
 
         jMenuBar1.add(saleMenu);
 
+        companyMenu.setText("Empresa");
+        companyMenu.setFont(new java.awt.Font("SansSerif", 0, 12));
+        companyMenu.setForeground(new java.awt.Color(25, 25, 112));
+
+        companyNew.setText("Cadastrar");
+        companyNew.setFont(new java.awt.Font("SansSerif", 0, 12));
+        companyNew.setForeground(new java.awt.Color(25, 25, 112));
+        companyNew.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                companyNewActionPerformed(evt);
+            }
+        });
+        companyMenu.add(companyNew);
+
+        companyList.setText("Listar");
+        companyList.setFont(new java.awt.Font("SansSerif", 0, 12));
+        companyList.setForeground(new java.awt.Color(25, 25, 112));
+        companyList.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                companyListActionPerformed(evt);
+            }
+        });
+        companyMenu.add(companyList);
+
+        jMenuBar1.add(companyMenu);
+
+        themeMenu.setText("Tema");
+        themeMenu.setFont(new java.awt.Font("SansSerif", 0, 12));
+        themeMenu.setForeground(new java.awt.Color(25, 25, 112));
+
+        themeToggle.setFont(new java.awt.Font("SansSerif", 0, 12));
+        themeToggle.setForeground(new java.awt.Color(25, 25, 112));
+        atualizarTextoTema();
+        themeToggle.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                themeToggleActionPerformed(evt);
+            }
+        });
+        themeMenu.add(themeToggle);
+
+        jMenuBar1.add(themeMenu);
+
         exitMenu.setIcon(new javax.swing.ImageIcon("C:\\Workspace\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\logout_24px.png")); // NOI18N
         exitMenu.setText("Sair");
 
@@ -468,6 +515,29 @@ public class HomePage extends javax.swing.JFrame {
 
         //System.exit(0);
     }//GEN-LAST:event_exitActionPerformed
+
+    private void themeToggleActionPerformed(java.awt.event.ActionEvent evt) {
+        com.sistema.gestao.loja.bs.utils.ThemeManager.toggle();
+        atualizarTextoTema();
+    }
+
+    private void companyNewActionPerformed(java.awt.event.ActionEvent evt) {
+        new com.sistema.gestao.loja.bs.view.CompanyFormulary().setVisible(true);
+    }
+
+    private void companyListActionPerformed(java.awt.event.ActionEvent evt) {
+        new com.sistema.gestao.loja.bs.view.CompanyList().setVisible(true);
+    }
+
+    // Deixa o texto do item de menu sempre indicando pra qual tema ele muda
+    // (não o tema atual - assim fica claro que é um botão de ação, "ir para X").
+    private void atualizarTextoTema() {
+        if (com.sistema.gestao.loja.bs.utils.ThemeManager.isDarkActive()) {
+            themeToggle.setText("Modo Claro");
+        } else {
+            themeToggle.setText("Modo Escuro");
+        }
+    }
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
         this.setExtendedState(MAXIMIZED_BOTH);
@@ -623,6 +693,11 @@ public class HomePage extends javax.swing.JFrame {
     private javax.swing.JMenuItem supplier;
     private javax.swing.JMenuItem supplierList;
     private javax.swing.JMenu supplierMenu;
+    private javax.swing.JMenu companyMenu;
+    private javax.swing.JMenuItem companyList;
+    private javax.swing.JMenuItem companyNew;
+    private javax.swing.JMenu themeMenu;
+    private javax.swing.JMenuItem themeToggle;
     private javax.swing.JLabel txtAccessLevel;
     private javax.swing.JLabel txtPosition;
     private javax.swing.JLabel txtUser;

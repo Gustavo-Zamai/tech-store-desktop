@@ -131,7 +131,7 @@ public class FuncionarioApiService {
                 FuncionarioResponse funcResponse = ApiClient.get(PATH + "/" + response.getId(), FuncionarioResponse.class);
                 homePage.accessLevel = funcResponse.getNivelAcesso();
 
-                if ("ADMIN".equals(homePage.accessLevel)) {
+                if ("admin".equals(homePage.accessLevel)) {
                     JOptionPane.showMessageDialog(null, "Seja Bem-Vindo ao Sistema, " + homePage.loggedUser);
                     homePage.setVisible(true);
                 } else {
@@ -176,7 +176,7 @@ public class FuncionarioApiService {
         request.setBairro(employee.getHood());
         request.setCidade(employee.getCity());
         request.setEstado(employee.getState());
-        request.setIdEmpresa(1); // TODO: Pegar da empresa logada
+        request.setIdEmpresa(employee.getCompany() != null ? employee.getCompany().getId() : null);
         request.setDataContratacao(LocalDateTime.now());
         request.setAtivo(true);
         return request;

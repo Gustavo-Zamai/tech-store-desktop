@@ -98,7 +98,6 @@ public class EmployeeList extends javax.swing.JFrame {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        panelConsult.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel16.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel16.setForeground(new java.awt.Color(25, 25, 112));
@@ -143,6 +142,11 @@ public class EmployeeList extends javax.swing.JFrame {
         btnPrintCustomer.setForeground(new java.awt.Color(25, 25, 112));
         btnPrintCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\printer_32px.png")); // NOI18N
         btnPrintCustomer.setText("Imprimir");
+        btnPrintCustomer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrintCustomerActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout panelConsultLayout = new javax.swing.GroupLayout(panelConsult);
         panelConsult.setLayout(panelConsultLayout);
@@ -310,6 +314,10 @@ public class EmployeeList extends javax.swing.JFrame {
                 new EmployeeList().setVisible(true);
             }
         });
+    }
+
+    private void btnPrintCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+        new com.sistema.gestao.loja.bs.reports.EmployeeReport();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

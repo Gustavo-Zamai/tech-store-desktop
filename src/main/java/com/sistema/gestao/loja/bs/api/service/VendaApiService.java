@@ -133,6 +133,11 @@ public class VendaApiService {
             List<SaleItem> list = new ArrayList<>();
 
             if (response != null && response.getItens() != null) {
+                // Reaproveita o toSale() já existente, que preenche cliente,
+                // funcionário, data e forma de pagamento - em vez de montar um
+                // Sale incompleto na mão (como era feito antes).
+                Sale sale = response.toSale();
+
                 for (com.sistema.gestao.loja.bs.api.dto.ItemVendaResponse itemResp : response.getItens()) {
                     SaleItem item = new SaleItem();
                     item.setId(itemResp.getId());
@@ -143,10 +148,16 @@ public class VendaApiService {
                     item.setProduct(product);
 
                     item.setQuantity(itemResp.getQuantidade());
-                    item.setTotal(itemResp.getTotal() != null ? itemResp.getTotal().doubleValue() : 0);
+                    double itemTotal = itemResp.getTotal() != null ? itemResp.getTotal().doubleValue() : 0;
+                    item.setTotal(itemTotal);
 
-                    Sale sale = new Sale();
-                    sale.setPaymentMethod(response.getMetodoPagamento());
+                    // A API não devolve o preço unitário do item, só o total.
+                    // Aproximamos dividindo total/quantidade (não é o preço
+                    // "oficial" cadastrado no produto, é o preço praticado
+                    // naquela venda especificamente).
+                    int quantidade = itemResp.getQuantidade() != null ? itemResp.getQuantidade() : 0;
+                    product.setPrice(quantidade > 0 ? itemTotal / quantidade : 0);
+
                     item.setSale(sale);
 
                     list.add(item);

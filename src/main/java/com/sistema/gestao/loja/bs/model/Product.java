@@ -17,6 +17,21 @@ public class Product {
     private LocalDateTime registrationDate; // dataCadastro na API
     private boolean active = true; // ativo na API
 
+    // ---------- Dados fiscais / NFe e NFC-e ----------
+    private String ncm;
+    private String cfop;
+    private String cest;
+    private String commercialUnit;
+    private String taxableUnit;
+    private String gtinEan;
+    private Integer origin; // origem da mercadoria (0-8)
+    private String icmsCstCsosn;
+    private Double icmsRate;
+    private String pisCst;
+    private Double pisRate;
+    private String cofinsCst;
+    private Double cofinsRate;
+
     public int getId() {
         return id;
     }
@@ -103,6 +118,110 @@ public class Product {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public String getNcm() {
+        return ncm;
+    }
+
+    public void setNcm(String ncm) {
+        this.ncm = ncm;
+    }
+
+    public String getCfop() {
+        return cfop;
+    }
+
+    public void setCfop(String cfop) {
+        this.cfop = cfop;
+    }
+
+    public String getCest() {
+        return cest;
+    }
+
+    public void setCest(String cest) {
+        this.cest = cest;
+    }
+
+    public String getCommercialUnit() {
+        return commercialUnit;
+    }
+
+    public void setCommercialUnit(String commercialUnit) {
+        this.commercialUnit = commercialUnit;
+    }
+
+    public String getTaxableUnit() {
+        return taxableUnit;
+    }
+
+    public void setTaxableUnit(String taxableUnit) {
+        this.taxableUnit = taxableUnit;
+    }
+
+    public String getGtinEan() {
+        return gtinEan;
+    }
+
+    public void setGtinEan(String gtinEan) {
+        this.gtinEan = gtinEan;
+    }
+
+    public Integer getOrigin() {
+        return origin;
+    }
+
+    public void setOrigin(Integer origin) {
+        this.origin = origin;
+    }
+
+    public String getIcmsCstCsosn() {
+        return icmsCstCsosn;
+    }
+
+    public void setIcmsCstCsosn(String icmsCstCsosn) {
+        this.icmsCstCsosn = icmsCstCsosn;
+    }
+
+    public Double getIcmsRate() {
+        return icmsRate;
+    }
+
+    public void setIcmsRate(Double icmsRate) {
+        this.icmsRate = icmsRate;
+    }
+
+    public String getPisCst() {
+        return pisCst;
+    }
+
+    public void setPisCst(String pisCst) {
+        this.pisCst = pisCst;
+    }
+
+    public Double getPisRate() {
+        return pisRate;
+    }
+
+    public void setPisRate(Double pisRate) {
+        this.pisRate = pisRate;
+    }
+
+    public String getCofinsCst() {
+        return cofinsCst;
+    }
+
+    public void setCofinsCst(String cofinsCst) {
+        this.cofinsCst = cofinsCst;
+    }
+
+    public Double getCofinsRate() {
+        return cofinsRate;
+    }
+
+    public void setCofinsRate(Double cofinsRate) {
+        this.cofinsRate = cofinsRate;
     }
 
 }

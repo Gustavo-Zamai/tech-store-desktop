@@ -194,6 +194,14 @@ public class FuncionarioResponse {
         employee.setHood(this.bairro);
         employee.setCity(this.cidade);
         employee.setState(this.estado);
+
+        if (this.idEmpresa != null) {
+            com.sistema.gestao.loja.bs.model.Company company = new com.sistema.gestao.loja.bs.model.Company();
+            company.setId(this.idEmpresa);
+            company.setName(this.nomeEmpresa);
+            employee.setCompany(company);
+        }
+
         return employee;
     }   
 }

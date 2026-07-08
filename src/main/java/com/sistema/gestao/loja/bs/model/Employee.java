@@ -5,6 +5,7 @@ public class Employee extends Customer {
     private String passwd;
     private String position;
     private String accessLevel;
+    private Company company;
 
     public String getPasswd() {
         return passwd;
@@ -28,6 +29,14 @@ public class Employee extends Customer {
 
     public void setAccessLevel(String accessLevel) {
         this.accessLevel = accessLevel;
+    }
+
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
     }
 
 }

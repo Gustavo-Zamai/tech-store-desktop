@@ -126,6 +126,125 @@ public class ProdutoResponse {
         this.ativo = ativo;
     }
 
+    // ---------- Dados fiscais / NFe e NFC-e ----------
+    private String ncm;
+    private String cfop;
+    private String cest;
+    private String unidadeComercial;
+    private String unidadeTributavel;
+    private String gtinEan;
+    private Integer origemMercadoria;
+    private String cstCsosnIcms;
+    private java.math.BigDecimal aliquotaIcms;
+    private String cstPis;
+    private java.math.BigDecimal aliquotaPis;
+    private String cstCofins;
+    private java.math.BigDecimal aliquotaCofins;
+
+    public String getNcm() {
+        return ncm;
+    }
+
+    public void setNcm(String ncm) {
+        this.ncm = ncm;
+    }
+
+    public String getCfop() {
+        return cfop;
+    }
+
+    public void setCfop(String cfop) {
+        this.cfop = cfop;
+    }
+
+    public String getCest() {
+        return cest;
+    }
+
+    public void setCest(String cest) {
+        this.cest = cest;
+    }
+
+    public String getUnidadeComercial() {
+        return unidadeComercial;
+    }
+
+    public void setUnidadeComercial(String unidadeComercial) {
+        this.unidadeComercial = unidadeComercial;
+    }
+
+    public String getUnidadeTributavel() {
+        return unidadeTributavel;
+    }
+
+    public void setUnidadeTributavel(String unidadeTributavel) {
+        this.unidadeTributavel = unidadeTributavel;
+    }
+
+    public String getGtinEan() {
+        return gtinEan;
+    }
+
+    public void setGtinEan(String gtinEan) {
+        this.gtinEan = gtinEan;
+    }
+
+    public Integer getOrigemMercadoria() {
+        return origemMercadoria;
+    }
+
+    public void setOrigemMercadoria(Integer origemMercadoria) {
+        this.origemMercadoria = origemMercadoria;
+    }
+
+    public String getCstCsosnIcms() {
+        return cstCsosnIcms;
+    }
+
+    public void setCstCsosnIcms(String cstCsosnIcms) {
+        this.cstCsosnIcms = cstCsosnIcms;
+    }
+
+    public java.math.BigDecimal getAliquotaIcms() {
+        return aliquotaIcms;
+    }
+
+    public void setAliquotaIcms(java.math.BigDecimal aliquotaIcms) {
+        this.aliquotaIcms = aliquotaIcms;
+    }
+
+    public String getCstPis() {
+        return cstPis;
+    }
+
+    public void setCstPis(String cstPis) {
+        this.cstPis = cstPis;
+    }
+
+    public java.math.BigDecimal getAliquotaPis() {
+        return aliquotaPis;
+    }
+
+    public void setAliquotaPis(java.math.BigDecimal aliquotaPis) {
+        this.aliquotaPis = aliquotaPis;
+    }
+
+    public String getCstCofins() {
+        return cstCofins;
+    }
+
+    public void setCstCofins(String cstCofins) {
+        this.cstCofins = cstCofins;
+    }
+
+    public java.math.BigDecimal getAliquotaCofins() {
+        return aliquotaCofins;
+    }
+
+    public void setAliquotaCofins(java.math.BigDecimal aliquotaCofins) {
+        this.aliquotaCofins = aliquotaCofins;
+    }
+
     /**
      * Converte este DTO de resposta da API para o Model Product usado nas telas Swing.
      * Fornecedor e Categoria vêm "achatados" (só nome/descrição) porque a API não
@@ -143,6 +262,20 @@ public class ProdutoResponse {
         product.setMinimumStock(this.quantidadeMinima != null ? this.quantidadeMinima : 0);
         product.setRegistrationDate(this.dataCadastro);
         product.setActive(this.ativo);
+
+        product.setNcm(this.ncm);
+        product.setCfop(this.cfop);
+        product.setCest(this.cest);
+        product.setCommercialUnit(this.unidadeComercial);
+        product.setTaxableUnit(this.unidadeTributavel);
+        product.setGtinEan(this.gtinEan);
+        product.setOrigin(this.origemMercadoria);
+        product.setIcmsCstCsosn(this.cstCsosnIcms);
+        product.setIcmsRate(this.aliquotaIcms != null ? this.aliquotaIcms.doubleValue() : null);
+        product.setPisCst(this.cstPis);
+        product.setPisRate(this.aliquotaPis != null ? this.aliquotaPis.doubleValue() : null);
+        product.setCofinsCst(this.cstCofins);
+        product.setCofinsRate(this.aliquotaCofins != null ? this.aliquotaCofins.doubleValue() : null);
 
         com.sistema.gestao.loja.bs.model.Category category = new com.sistema.gestao.loja.bs.model.Category();
         category.setId(this.idCategoria != null ? this.idCategoria : 0);

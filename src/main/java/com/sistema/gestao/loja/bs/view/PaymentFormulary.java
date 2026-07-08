@@ -250,6 +250,9 @@ public class PaymentFormulary extends javax.swing.JFrame {
             }
 
             api.save(sale, itens);
+
+            // Imprime o comprovante da venda que acabou de ser fechada.
+            new com.sistema.gestao.loja.bs.reports.SaleReport();
         } else {
             JOptionPane.showMessageDialog(null, "Valor pago é menor que o valor total da venda");
         }

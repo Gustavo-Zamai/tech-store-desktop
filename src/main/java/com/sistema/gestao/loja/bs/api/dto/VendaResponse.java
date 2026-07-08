@@ -29,6 +29,17 @@ public class VendaResponse {
     private String status;
     private List<ItemVendaResponse> itens;
 
+    // ---------- Emissão fiscal (NFe/NFC-e) ----------
+    private Integer documentoFiscalTipo;
+    private String chaveAcesso;
+    private Integer numeroNotaFiscal;
+    private Integer serieNotaFiscal;
+    private String protocoloAutorizacao;
+    private String statusEmissaoFiscal;
+    private String motivoRejeicao;
+    private Integer indicadorPresenca;
+    private LocalDateTime dataAutorizacao;
+
     public Integer getId() {
         return id;
     }
@@ -133,6 +144,78 @@ public class VendaResponse {
         this.itens = itens;
     }
 
+    public Integer getDocumentoFiscalTipo() {
+        return documentoFiscalTipo;
+    }
+
+    public void setDocumentoFiscalTipo(Integer documentoFiscalTipo) {
+        this.documentoFiscalTipo = documentoFiscalTipo;
+    }
+
+    public String getChaveAcesso() {
+        return chaveAcesso;
+    }
+
+    public void setChaveAcesso(String chaveAcesso) {
+        this.chaveAcesso = chaveAcesso;
+    }
+
+    public Integer getNumeroNotaFiscal() {
+        return numeroNotaFiscal;
+    }
+
+    public void setNumeroNotaFiscal(Integer numeroNotaFiscal) {
+        this.numeroNotaFiscal = numeroNotaFiscal;
+    }
+
+    public Integer getSerieNotaFiscal() {
+        return serieNotaFiscal;
+    }
+
+    public void setSerieNotaFiscal(Integer serieNotaFiscal) {
+        this.serieNotaFiscal = serieNotaFiscal;
+    }
+
+    public String getProtocoloAutorizacao() {
+        return protocoloAutorizacao;
+    }
+
+    public void setProtocoloAutorizacao(String protocoloAutorizacao) {
+        this.protocoloAutorizacao = protocoloAutorizacao;
+    }
+
+    public String getStatusEmissaoFiscal() {
+        return statusEmissaoFiscal;
+    }
+
+    public void setStatusEmissaoFiscal(String statusEmissaoFiscal) {
+        this.statusEmissaoFiscal = statusEmissaoFiscal;
+    }
+
+    public String getMotivoRejeicao() {
+        return motivoRejeicao;
+    }
+
+    public void setMotivoRejeicao(String motivoRejeicao) {
+        this.motivoRejeicao = motivoRejeicao;
+    }
+
+    public Integer getIndicadorPresenca() {
+        return indicadorPresenca;
+    }
+
+    public void setIndicadorPresenca(Integer indicadorPresenca) {
+        this.indicadorPresenca = indicadorPresenca;
+    }
+
+    public LocalDateTime getDataAutorizacao() {
+        return dataAutorizacao;
+    }
+
+    public void setDataAutorizacao(LocalDateTime dataAutorizacao) {
+        this.dataAutorizacao = dataAutorizacao;
+    }
+
     /**
      * Converte este DTO de resposta da API para o Model Sale usado nas telas Swing.
      */
@@ -149,6 +232,20 @@ public class VendaResponse {
         
         sale.setTotal(this.total != null ? this.total.doubleValue() : 0);
         sale.setPaymentMethod(this.metodoPagamento);
+        sale.setEmployeeName(this.nomeFuncionario);
+
+        sale.setFiscalDocumentType(this.documentoFiscalTipo);
+        sale.setAccessKey(this.chaveAcesso);
+        sale.setIssuedNumber(this.numeroNotaFiscal);
+        sale.setIssuedSeries(this.serieNotaFiscal);
+        sale.setAuthorizationProtocol(this.protocoloAutorizacao);
+        sale.setFiscalStatus(this.statusEmissaoFiscal);
+        sale.setRejectionReason(this.motivoRejeicao);
+        sale.setPresenceIndicator(this.indicadorPresenca);
+        if (this.dataAutorizacao != null) {
+            sale.setAuthorizationDate(this.dataAutorizacao.format(
+                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+        }
 
         Customer customer = new Customer();
         customer.setId(this.idCliente != null ? this.idCliente : 0);

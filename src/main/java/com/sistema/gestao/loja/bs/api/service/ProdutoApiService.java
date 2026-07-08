@@ -185,6 +185,19 @@ public class ProdutoApiService {
         request.setDataCadastro(product.getRegistrationDate() != null
                 ? product.getRegistrationDate() : java.time.LocalDateTime.now());
         request.setAtivo(product.isActive());
+        request.setNcm(product.getNcm());
+        request.setCfop(product.getCfop());
+        request.setCest(product.getCest());
+        request.setUnidadeComercial(product.getCommercialUnit());
+        request.setUnidadeTributavel(product.getTaxableUnit());
+        request.setGtinEan(product.getGtinEan());
+        request.setOrigemMercadoria(product.getOrigin());
+        request.setCstCsosnIcms(product.getIcmsCstCsosn());
+        request.setAliquotaIcms(product.getIcmsRate());
+        request.setCstPis(product.getPisCst());
+        request.setAliquotaPis(product.getPisRate());
+        request.setCstCofins(product.getCofinsCst());
+        request.setAliquotaCofins(product.getCofinsRate());
         return request;
     }
 }

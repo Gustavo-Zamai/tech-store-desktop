@@ -83,7 +83,6 @@ public class StockFormulary extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Movimentação Do Estoque");
-        setBackground(new java.awt.Color(255, 255, 255));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
@@ -111,11 +110,9 @@ public class StockFormulary extends javax.swing.JFrame {
             .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
         );
 
-        tabbedPanel.setBackground(new java.awt.Color(255, 255, 255));
         tabbedPanel.setForeground(new java.awt.Color(25, 25, 112));
         tabbedPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        panelStock.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(25, 25, 112));

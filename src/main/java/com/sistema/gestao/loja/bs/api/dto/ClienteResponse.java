@@ -130,6 +130,16 @@ public class ClienteResponse {
         this.ativo = ativo;
     }
 
+    private Integer indicadorIe;
+
+    public Integer getIndicadorIe() {
+        return indicadorIe;
+    }
+
+    public void setIndicadorIe(Integer indicadorIe) {
+        this.indicadorIe = indicadorIe;
+    }
+
     /**
      * Converte este DTO de resposta da API para o Model Customer usado nas telas Swing.
      */
@@ -146,6 +156,7 @@ public class ClienteResponse {
         customer.setHood(this.bairro);
         customer.setCity(this.cidade);
         customer.setState(this.estado);
+        customer.setIndicatorIe(this.indicadorIe);
         return customer;
     }
 

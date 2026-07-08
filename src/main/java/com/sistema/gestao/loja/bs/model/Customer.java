@@ -14,6 +14,13 @@ public class Customer {
     private String city;
     private String state;
 
+    // Indicador de IE do destinatário (indIEDest na NFe/NFC-e):
+    // 1-Contribuinte ICMS, 2-Contribuinte isento de Inscrição, 9-Não Contribuinte.
+    // Conceitualmente só se aplica a Customer/Cliente (não a Employee/Supplier,
+    // que também herdam desta classe), mas fica aqui para reaproveitar a
+    // estrutura já existente - só é exposto na tela de Cliente.
+    private Integer indicatorIe;
+
     public int getId() {
         return id;
     }
@@ -100,5 +107,13 @@ public class Customer {
 
     public void setState(String state) {
         this.state = state;
+    }
+
+    public Integer getIndicatorIe() {
+        return indicatorIe;
+    }
+
+    public void setIndicatorIe(Integer indicatorIe) {
+        this.indicatorIe = indicatorIe;
     }
 }

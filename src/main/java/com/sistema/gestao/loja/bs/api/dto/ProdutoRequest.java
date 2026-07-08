@@ -99,4 +99,123 @@ public class ProdutoRequest {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
+
+    // ---------- Dados fiscais / NFe e NFC-e ----------
+    private String ncm;
+    private String cfop;
+    private String cest;
+    private String unidadeComercial;
+    private String unidadeTributavel;
+    private String gtinEan;
+    private Integer origemMercadoria;
+    private String cstCsosnIcms;
+    private Double aliquotaIcms;
+    private String cstPis;
+    private Double aliquotaPis;
+    private String cstCofins;
+    private Double aliquotaCofins;
+
+    public String getNcm() {
+        return ncm;
+    }
+
+    public void setNcm(String ncm) {
+        this.ncm = ncm;
+    }
+
+    public String getCfop() {
+        return cfop;
+    }
+
+    public void setCfop(String cfop) {
+        this.cfop = cfop;
+    }
+
+    public String getCest() {
+        return cest;
+    }
+
+    public void setCest(String cest) {
+        this.cest = cest;
+    }
+
+    public String getUnidadeComercial() {
+        return unidadeComercial;
+    }
+
+    public void setUnidadeComercial(String unidadeComercial) {
+        this.unidadeComercial = unidadeComercial;
+    }
+
+    public String getUnidadeTributavel() {
+        return unidadeTributavel;
+    }
+
+    public void setUnidadeTributavel(String unidadeTributavel) {
+        this.unidadeTributavel = unidadeTributavel;
+    }
+
+    public String getGtinEan() {
+        return gtinEan;
+    }
+
+    public void setGtinEan(String gtinEan) {
+        this.gtinEan = gtinEan;
+    }
+
+    public Integer getOrigemMercadoria() {
+        return origemMercadoria;
+    }
+
+    public void setOrigemMercadoria(Integer origemMercadoria) {
+        this.origemMercadoria = origemMercadoria;
+    }
+
+    public String getCstCsosnIcms() {
+        return cstCsosnIcms;
+    }
+
+    public void setCstCsosnIcms(String cstCsosnIcms) {
+        this.cstCsosnIcms = cstCsosnIcms;
+    }
+
+    public Double getAliquotaIcms() {
+        return aliquotaIcms;
+    }
+
+    public void setAliquotaIcms(Double aliquotaIcms) {
+        this.aliquotaIcms = aliquotaIcms;
+    }
+
+    public String getCstPis() {
+        return cstPis;
+    }
+
+    public void setCstPis(String cstPis) {
+        this.cstPis = cstPis;
+    }
+
+    public Double getAliquotaPis() {
+        return aliquotaPis;
+    }
+
+    public void setAliquotaPis(Double aliquotaPis) {
+        this.aliquotaPis = aliquotaPis;
+    }
+
+    public String getCstCofins() {
+        return cstCofins;
+    }
+
+    public void setCstCofins(String cstCofins) {
+        this.cstCofins = cstCofins;
+    }
+
+    public Double getAliquotaCofins() {
+        return aliquotaCofins;
+    }
+
+    public void setAliquotaCofins(Double aliquotaCofins) {
+        this.aliquotaCofins = aliquotaCofins;
+    }
 }

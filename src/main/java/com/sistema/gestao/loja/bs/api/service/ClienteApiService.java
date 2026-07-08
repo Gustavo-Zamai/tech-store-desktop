@@ -171,6 +171,7 @@ public class ClienteApiService {
         request.setEstado(customer.getState());
         request.setDataCadastro(LocalDateTime.now());
         request.setAtivo(true);
+        request.setIndicadorIe(customer.getIndicatorIe());
         return request;
     }
 }

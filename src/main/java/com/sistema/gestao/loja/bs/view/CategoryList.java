@@ -122,6 +122,11 @@ public class CategoryList extends javax.swing.JFrame {
         btnPrintCustomer.setForeground(new java.awt.Color(25, 25, 112));
         btnPrintCustomer.setIcon(new javax.swing.ImageIcon("C:\\Workspace\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\printer_24px.png")); // NOI18N
         btnPrintCustomer.setText("Imprimir");
+        btnPrintCustomer.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrintCustomerActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -235,6 +240,10 @@ public class CategoryList extends javax.swing.JFrame {
                 new CategoryList().setVisible(true);
             }
         });
+    }
+
+    private void btnPrintCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+        new com.sistema.gestao.loja.bs.reports.CategoryReport();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

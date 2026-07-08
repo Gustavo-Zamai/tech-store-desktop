@@ -62,6 +62,9 @@ public class CustomersFormulary extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         tabbedPanel = new javax.swing.JTabbedPane();
         panelPersonalData = new javax.swing.JPanel();
+        panelTaxData = new javax.swing.JPanel();
+        jLabelIndicatorIe = new javax.swing.JLabel();
+        cbIndicatorIe = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         txtCod = new javax.swing.JTextField();
         txtName = new javax.swing.JTextField();
@@ -94,7 +97,6 @@ public class CustomersFormulary extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Formulário de Clientes");
-        setBackground(new java.awt.Color(255, 255, 255));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowActivated(java.awt.event.WindowEvent evt) {
@@ -124,11 +126,9 @@ public class CustomersFormulary extends javax.swing.JFrame {
             .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
         );
 
-        tabbedPanel.setBackground(new java.awt.Color(255, 255, 255));
         tabbedPanel.setForeground(new java.awt.Color(25, 25, 112));
         tabbedPanel.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
-        panelPersonalData.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel2.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(25, 25, 112));
@@ -347,6 +347,39 @@ public class CustomersFormulary extends javax.swing.JFrame {
 
         tabbedPanel.addTab("Dados Pessoais", panelPersonalData);
 
+        panelTaxData.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabelIndicatorIe.setFont(new java.awt.Font("SansSerif", 0, 12));
+        jLabelIndicatorIe.setForeground(new java.awt.Color(25, 25, 112));
+        jLabelIndicatorIe.setText("Indicador de IE:");
+        jLabelIndicatorIe.setPreferredSize(new java.awt.Dimension(140, 20));
+
+        cbIndicatorIe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+            "9 - Não Contribuinte",
+            "1 - Contribuinte ICMS",
+            "2 - Contribuinte Isento de Inscrição"
+        }));
+
+        javax.swing.JPanel indicatorRow = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 10));
+        indicatorRow.setBackground(new java.awt.Color(255, 255, 255));
+        indicatorRow.add(jLabelIndicatorIe);
+        indicatorRow.add(cbIndicatorIe);
+
+        javax.swing.JLabel hintIndicator = new javax.swing.JLabel(
+            "<html>Usado na emissão de NFe/NFC-e. Na dúvida, deixe \"Não Contribuinte\"" +
+            " (é o mais comum em venda para consumidor final).</html>");
+        hintIndicator.setFont(new java.awt.Font("SansSerif", 2, 11));
+        hintIndicator.setForeground(java.awt.Color.GRAY);
+        javax.swing.JPanel hintRow = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 10, 0));
+        hintRow.setBackground(new java.awt.Color(255, 255, 255));
+        hintRow.add(hintIndicator);
+
+        panelTaxData.setLayout(new javax.swing.BoxLayout(panelTaxData, javax.swing.BoxLayout.Y_AXIS));
+        panelTaxData.add(indicatorRow);
+        panelTaxData.add(hintRow);
+
+        tabbedPanel.addTab("Dados Fiscais", panelTaxData);
+
         btnSaveCustomer.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         btnSaveCustomer.setForeground(new java.awt.Color(25, 25, 112));
         btnSaveCustomer.setIcon(new javax.swing.ImageIcon("D:\\Users\\gusta\\OneDrive\\Documentos\\NetBeansProjects\\Sistema-Gestao-Loja-BS\\src\\main\\java\\images\\add_24px.png")); // NOI18N
@@ -439,6 +472,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
         customer.setHood(txtHood.getText());
         customer.setCity(txtCity.getText());
         customer.setState(cbUF.getSelectedItem().toString());
+        customer.setIndicatorIe(firstDigit(cbIndicatorIe.getSelectedItem()));
 
         ClienteApiService api = new ClienteApiService();
         api.SaveCustomer(customer);
@@ -466,6 +500,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
             txtHood.setText(customer.getHood());
             txtCity.setText(customer.getCity());
             cbUF.setSelectedItem(customer.getState());
+            selectIndicatorIe(customer.getIndicatorIe());
         } else {
             JOptionPane.showMessageDialog(null, "Cliente não encontrado!");
         }
@@ -475,6 +510,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
         Utils util = new Utils();
 
         util.resetFields(panelPersonalData);
+        cbIndicatorIe.setSelectedIndex(0);
     }//GEN-LAST:event_btnNewCustomerActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -501,6 +537,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
                 txtHood.setText(customer.getHood());
                 txtCity.setText(customer.getCity());
                 cbUF.setSelectedItem(customer.getState());
+                selectIndicatorIe(customer.getIndicatorIe());
             } else {
                 JOptionPane.showMessageDialog(null, "Cliente não encontrado!");
             }
@@ -522,6 +559,7 @@ public class CustomersFormulary extends javax.swing.JFrame {
         customer.setHood(txtHood.getText());
         customer.setCity(txtCity.getText());
         customer.setState(cbUF.getSelectedItem().toString());
+        customer.setIndicatorIe(firstDigit(cbIndicatorIe.getSelectedItem()));
         customer.setId(Integer.valueOf(txtCod.getText()));
 
         api.EditCustomer(customer);
@@ -574,6 +612,31 @@ public class CustomersFormulary extends javax.swing.JFrame {
         });
     }
 
+    private Integer firstDigit(Object comboValue) {
+        if (comboValue == null) {
+            return null;
+        }
+        try {
+            return Integer.parseInt(comboValue.toString().substring(0, 1));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private void selectIndicatorIe(Integer digit) {
+        if (digit == null) {
+            cbIndicatorIe.setSelectedIndex(0);
+            return;
+        }
+        for (int i = 0; i < cbIndicatorIe.getItemCount(); i++) {
+            if (cbIndicatorIe.getItemAt(i).startsWith(String.valueOf(digit))) {
+                cbIndicatorIe.setSelectedIndex(i);
+                return;
+            }
+        }
+        cbIndicatorIe.setSelectedIndex(0);
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDeleteCustomer;
     private javax.swing.JButton btnEditCustomer;
@@ -597,6 +660,9 @@ public class CustomersFormulary extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField jTextField8;
     private javax.swing.JPanel panelPersonalData;
+    private javax.swing.JPanel panelTaxData;
+    private javax.swing.JLabel jLabelIndicatorIe;
+    private javax.swing.JComboBox<String> cbIndicatorIe;
     private javax.swing.JTabbedPane tabbedPanel;
     public javax.swing.JTextField txtAddress;
     public javax.swing.JFormattedTextField txtCep;
